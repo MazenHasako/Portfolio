@@ -11,22 +11,29 @@ namespace Kontaktverwaltung
 {
 
     public class PlzAnfrage
-    {
-        public string postcode { get; set; }
-        public string country { get; set; }
-        public string countryabbreviation { get; set; }
-        public Place[] places { get; set; }
-    }
+{
+    public string postcode { get; set; } = "";
+    public string country { get; set; } = "";
 
-    public class Place
-    {
-        [JsonPropertyName("place name")]
-        public string placename { get; set; }
-        public string longitude { get; set; }
-        public string state { get; set; }
-        public string stateabbreviation { get; set; }
-        public string latitude { get; set; }
-    }
+    [JsonPropertyName("country abbreviation")]
+    public string countryabbreviation { get; set; } = "";
+
+    public Place[] places { get; set; } = Array.Empty<Place>();
+}
+
+public class Place
+{
+    [JsonPropertyName("place name")]
+    public string placename { get; set; } = "";
+
+    public string longitude { get; set; } = "";
+    public string state { get; set; } = "";
+
+    [JsonPropertyName("state abbreviation")]
+    public string stateabbreviation { get; set; } = "";
+
+    public string latitude { get; set; } = "";
+}
 
     public class Kontakt
     {
@@ -81,11 +88,16 @@ namespace Kontaktverwaltung
             bool eingabe = true;
             while (eingabe)
             {
-                eingabe = false;
+                
                 Console.WriteLine("===== Kontaktverwaltung =====\n\n1. Neuer Kontakt\n" +
                     "2. Kontakte anzeigen\n3. Kontakt bearbeiten\n4. Kontakt löschen\n5. Beenden" +
                     "\n\nAuswahl");
-                int auswahl = int.Parse(Console.ReadLine());
+                if (!int.TryParse(Console.ReadLine(), out int auswahl))
+		{
+    			Console.WriteLine("Bitte geben Sie eine gültige Zahl ein!");
+    			eingabe = true;
+    			continue;
+		}
                 switch (auswahl)
                 {
                     case 1:
@@ -102,6 +114,7 @@ namespace Kontaktverwaltung
                         break;
                     case 5:
                         Beenden();
+			eingabe = false;
                         break;
                     default:
                         Console.WriteLine("Ungültige Eingabe!!!! versuchen Sie nochmal");
@@ -180,13 +193,13 @@ namespace Kontaktverwaltung
                 Console.Write("Nachname: ");
                 string? nachname = Console.ReadLine();
                 Console.WriteLine("Telefonnummer: ");
-                string telefonnummer = Console.ReadLine();
+                string telefonnummer = Console.ReadLine() ?? "";
                 Console.WriteLine("E-Mail: ");
                 bool richtigeEingabe;
                 do
                 {
                     richtigeEingabe = false;
-                    string email = Console.ReadLine();
+                    string email = Console.ReadLine() ?? "";
 
                     if (email != null)
                     {
@@ -203,28 +216,16 @@ namespace Kontaktverwaltung
                                     ctx.SaveChanges();
                                 }
                                 Console.WriteLine("Möchten Sie noch mehr Kontakte hinzufügen?");
-                                string answer = Console.ReadLine();
+                                string answer = Console.ReadLine() ?? "";
                                 if (answer == "ja" || answer == "Ja")
                                 {
                                     Console.Clear();
                                     wiederholung = true;
                                 }
                                 else
-                                {
-                                    Console.WriteLine("Möchten Sie zur haupt Menu?");
-                                    string answer1 = Console.ReadLine();
-                                    if (answer1 == "ja" || answer1 == "Ja")
-                                    {
-                                        HauptMenu();
-                                        wiederholung = false;
-                                    }
-                                    else
-                                    {
-                                        Console.WriteLine("Programm wurde beendet");
-                                        Console.ReadKey();
-                                        wiederholung = false;
-                                    }
-                                }
+				{
+    					wiederholung = false;
+				}
                             }
                         }
                         else
@@ -265,13 +266,23 @@ namespace Kontaktverwaltung
                     Console.WriteLine(item);
                 }
                 Console.WriteLine("IdNummer:");
-                int id = int.Parse(Console.ReadLine());
+                int id;
+
+		while (!int.TryParse(Console.ReadLine(), out id))
+		{
+    			Console.WriteLine("Ungültige Eingabe! Bitte eine Zahl eingeben:");
+		}
                 bool nochmal;
                 do
                 {
                     nochmal = false;
-                    Console.WriteLine("Was möchten Sie bearbeiten?\n1. Vorname\n2. Nachname\n3. Ort\n4. PLZ\n5. Telefonnumer\n6. E-Mail");
-                    int bearbeiten = int.Parse(Console.ReadLine());
+                    Console.WriteLine("Was möchten Sie bearbeiten?\n1. Vorname\n2. Nachname\n3. Ort\n4. PLZ\n5. Telefonnumer\n6. 			E-Mail");
+                    int bearbeiten;
+
+		while (!int.TryParse(Console.ReadLine(), out bearbeiten))
+		{
+    			Console.WriteLine("Ungültige Eingabe! Bitte eine Zahl eingeben:");
+		}
                     foreach (var item in allKontakte)
                     {
 
@@ -281,23 +292,23 @@ namespace Kontaktverwaltung
                             if (bearbeiten == 1)
                             {
                                 Console.WriteLine("Neuen Vorname eingeben:");
-                                item.vorname = Console.ReadLine();
+                                item.vorname = Console.ReadLine() ?? item.vorname;
                             }
                             else if (bearbeiten == 2)
                             {
                                 Console.WriteLine("Neuen Nachname eingeben:");
-                                item.nachname = Console.ReadLine();
+                                item.nachname = Console.ReadLine() ?? item.nachname;
                             }
                             else if (bearbeiten == 3)
                             {
                                 Console.WriteLine("Neues Ort eingeben:");
-                                item.ort = Console.ReadLine();
+                                item.ort = Console.ReadLine() ?? item.ort;
                             }
                             else if (bearbeiten == 4)
                             {
                                 Console.WriteLine("Neue PLZ eingeben:");
                                 HttpClient client = new HttpClient();
-                                string plzAtwort = Console.ReadLine();
+                                string plzAtwort = Console.ReadLine() ?? "";
                                 string url = $"https://api.zippopotam.us/de/{plzAtwort}";
                                 string antwort = client.GetStringAsync(url).Result;
                                 PlzAnfrage? ort = JsonSerializer.Deserialize<PlzAnfrage>(antwort);
@@ -319,20 +330,20 @@ namespace Kontaktverwaltung
                             else if (bearbeiten == 5)
                             {
                                 Console.WriteLine("Neue Telefonnummer eingeben:");
-                                item.telefonnummer = Console.ReadLine();
+                                item.telefonnummer = Console.ReadLine() ?? item.telefonnummer;
                             }
                             else if (bearbeiten == 6)
                             {
                                 while (true)
                                 {
                                     Console.WriteLine("Neue E-Mail eingeben");
-                                    string email = Console.ReadLine();
+                                    string email = Console.ReadLine() ?? "";
 
                                     bool istGueltig = email != null && EmailRegex.IsMatch(email);
 
                                     if (istGueltig)
                                     {
-                                        item.email = email;
+                                        item.email = email ?? item.email;
                                         break;
                                     }
                                     else
@@ -362,7 +373,12 @@ namespace Kontaktverwaltung
             {
                 var alleKontakte = ctx.Kontakte;
                 Console.WriteLine("IdNummer eingeben:");
-                int id = int.Parse(Console.ReadLine());
+                int id;
+
+		while (!int.TryParse(Console.ReadLine(), out id))
+		{
+    			Console.WriteLine("Ungültige Eingabe! Bitte eine Zahl eingeben:");
+		}
                 foreach (var item in alleKontakte)
                 {
                     if (id == item.Id)
