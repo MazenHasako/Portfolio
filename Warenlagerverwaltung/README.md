@@ -1,4 +1,4 @@
-\# Warenlagerverwaltung mit Entity Framework Core
+﻿# Warenlagerverwaltung mit Entity Framework Core
 
 
 
@@ -10,45 +10,45 @@ Das Projekt entstand im Rahmen meiner Umschulung zum Fachinformatiker für Anwen
 
 
 
-\## Funktionen
+## Funktionen
 
 
 
-\- Import von Artikeldaten aus einer CSV-Datei
+- Import von Artikeldaten aus einer CSV-Datei
 
-\- Automatische Erstellung der SQL-Server-Datenbank
+- Automatische Erstellung der SQL-Server-Datenbank
 
-\- Speicherung von Artikeldaten mit Entity Framework Core
+- Speicherung von Artikeldaten mit Entity Framework Core
 
-\- Übernahme vorhandener Artikelnummern
+- Übernahme vorhandener Artikelnummern
 
-\- Vermeidung eines erneuten Imports bei vorhandenen Daten
+- Vermeidung eines erneuten Imports bei vorhandenen Daten
 
-\- Berechnung des gesamten Warenwerts
+- Berechnung des gesamten Warenwerts
 
-\- Methoden zur Berechnung des Meldebestands und Bestellvorschlags
-
-
-
-\## Verwendete Technologien
+- Methoden zur Berechnung des Meldebestands und Bestellvorschlags
 
 
 
-\- C#
-
-\- .NET 10
-
-\- Entity Framework Core
-
-\- Microsoft SQL Server
-
-\- LINQ
-
-\- CSV-Dateiverarbeitung
+## Verwendete Technologien
 
 
 
-\## Projektstruktur
+- C#
+
+- .NET 10
+
+- Entity Framework Core
+
+- Microsoft SQL Server
+
+- LINQ
+
+- CSV-Dateiverarbeitung
+
+
+
+## Projektstruktur
 
 
 
@@ -68,17 +68,17 @@ Das Projekt entstand im Rahmen meiner Umschulung zum Fachinformatiker für Anwen
 
 
 
-\## Voraussetzungen
+## Voraussetzungen
 
 
 
-\- .NET 10 SDK
+- .NET 10 SDK
 
-\- Microsoft SQL Server
+- Microsoft SQL Server
 
-\- Windows-Authentifizierung
+- Windows-Authentifizierung
 
-\- Berechtigung zur Erstellung einer Datenbank
+- Berechtigung zur Erstellung einer Datenbank
 
 
 
@@ -86,7 +86,7 @@ Die lokale SQL-Server-Verbindung kann bei Bedarf in ArtikelContext.cs angepasst 
 
 
 
-\## Anwendung starten
+## Anwendung starten
 
 
 
@@ -102,7 +102,7 @@ dotnet run
 
 
 
-\## Beispielausgabe
+## Beispielausgabe
 
 
 
@@ -114,43 +114,43 @@ Warenwert: 28472,50 €
 
 
 
-\## Lernziele und erworbene Kenntnisse
+## Lernziele und erworbene Kenntnisse
 
 
 
-\- Objektorientierte Programmierung
+- Objektorientierte Programmierung
 
-\- Relationale Datenbanken
+- Relationale Datenbanken
 
-\- Entity Framework Core und DbContext
+- Entity Framework Core und DbContext
 
-\- Verarbeitung externer Datenquellen
+- Verarbeitung externer Datenquellen
 
-\- Datenbankabfragen mit LINQ
+- Datenbankabfragen mit LINQ
 
-\- Fehleranalyse und Fehlerbehebung
-
-
-
-\## Mögliche Weiterentwicklungen
+- Fehleranalyse und Fehlerbehebung
 
 
 
-\- Benutzeroberfläche mit WPF oder ASP.NET Core
-
-\- Hinzufügen, Bearbeiten und Löschen von Artikeln
-
-\- Automatisierte Softwaretests
-
-\- Verbesserte Eingabevalidierung
-
-\- Kulturunabhängiger CSV-Import
-
-\- Verwendung von decimal für Geldbeträge
+## Mögliche Weiterentwicklungen
 
 
 
-\## Autor
+- Benutzeroberfläche mit WPF oder ASP.NET Core
+
+- Hinzufügen, Bearbeiten und Löschen von Artikeln
+
+- Automatisierte Softwaretests
+
+- Verbesserte Eingabevalidierung
+
+- Kulturunabhängiger CSV-Import
+
+- Verwendung von decimal für Geldbeträge
+
+
+
+## Autor
 
 
 
@@ -159,6 +159,7 @@ Mazen Hasako
 
 
 Angehender Fachinformatiker für Anwendungsentwicklung
+
 
 
 
