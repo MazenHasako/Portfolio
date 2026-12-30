@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Film>
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1 style="text-align: center" >Filmbewertung</h1>
+<fieldset style="border: 1px solid #ccc; padding: 15px;">
+    <legend style="float: none; width: auto; padding: 0 6px; font-size: 1rem;">
+        Stimmen Sie für einen Titel ab:
+    </legend>
+    <div>
+        <form method="post" action="/home/index">
+        <select name="FilmId" required>
+            <option value="" selected disabled>Wählen Sie einen Titel aus ...</option>
+            @foreach (Film film in Model)
+            {
+                <option value="@film.Id">@film.Titel</option>
+            }
+        </select>
+        <br />
+        <input type="radio" name="Note" value="sehr gut" required/>
+        <label>sehr gut</label><br />
+        <input type="radio" name="Note" value="gut" />
+        <label>gut</label><br />
+        <input type="radio" name="Note" value="befriedigend" />
+        <label>befriedigend</label><br />
+        <input type="radio" name="Note" value="ausreichend" />
+        <label>ausreichend</label><br />
+        <input type="radio" name="Note" value="mangelhaft" />
+        <label>mangelhaft</label><br />
+        <input type="radio" name="Note" value="ungenügend" />
+        <label>ungenügend</label><br />
+
+            <button type="submit">Abstimmen</button>
+        </form>
+        @if (ViewBag.Ergebnisse != null)
+        {
+            <h2>Ergebnis für den Titel '@ViewBag.Filmtitel'</h2>
+            <table border="1">
+                <tr>
+                    <th>Note</th>
+                    <th>Stimmen</th>
+                </tr>
+                @foreach (var e in ViewBag.Ergebnisse)
+                {
+                    <tr>
+                        <td>@e.Note</td>
+                        <td>@e.Stimmen</td>
+                    </tr>
+                }
+            </table>
+        }
+    </div>
+</fieldset>
