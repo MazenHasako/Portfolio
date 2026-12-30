@@ -40,6 +40,20 @@ PLZ-Abfrage und Fehlerbehandlung.
 
 ---
 
+### 3. Filmbewertung
+
+ASP.NET Core MVC-Webanwendung zur Bewertung von Filmen
+mit Datenbankanbindung und automatischer Auswertung
+der abgegebenen Stimmen.
+
+**Technologien:** C#, .NET 10, ASP.NET Core MVC, Entity Framework Core, SQL Server, LINQ, Razor, HTML, CSS
+
+**Funktionen:** Filmauswahl, Bewertung, Speicherung von Abstimmungen und statistische Auswertung.
+
+[Zum Projekt](./Filmbewertung)
+
+---
+
 ## Technische Schwerpunkte
 
 - C# und .NET
