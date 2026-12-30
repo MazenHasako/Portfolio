@@ -58,8 +58,11 @@ der abgegebenen Stimmen.
 
 - C# und .NET
 - Objektorientierte Programmierung (OOP)
-- SQL und Datenbanken
+- SQL und relationale Datenbanken
 - Entity Framework Core
+- LINQ
+- ASP.NET Core MVC
+- HTML, CSS und Razor
 - REST-APIs und JSON
 - Git und GitHub
 
